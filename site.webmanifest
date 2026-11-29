@@ -1,0 +1,15 @@
+{
+  "name": "Mohd. Sheraz & Vania Aijaz – Wedding Invitation",
+  "short_name": "Sheraz & Vania",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdf0f4",
+  "theme_color": "#a94866",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
