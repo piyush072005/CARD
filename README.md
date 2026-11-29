@@ -5,8 +5,8 @@ Static wedding invitation website configured for deployment on **Netlify**.
 ## Project Structure
 
 - `index.html` — Main invitation page with semantic markup and Open Graph metadata.
-- `css/style.css` — Responsive rose-gold & blush styling, gate animation, glassmorphic cards, and reduced-motion support.
-- `js/main.js` — Opening gate, ambient Web Audio music, falling petals, countdown timer, heart scratch card, and Google Calendar links.
+- `css/style.css` — Emerald-sage & metallic gold styling, automatic light/dark mode, wax-sealed envelope opening gate, twinkling lights, lanterns, glassmorphic arch cards, and reduced-motion support.
+- `js/main.js` — Wax-seal envelope gate, ambient Web Audio music, falling botanical leaves & golden dust, countdown timer, gold foil heart scratch card, and Google Calendar links.
 - `404.html` — Custom styled fallback page.
 - `netlify.toml` — Publish configuration, HTML/CSS/JS processing, security headers, and asset caching.
 - `assets/` — Favicon and Open Graph social preview image.

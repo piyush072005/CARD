@@ -3,8 +3,8 @@
   "short_name": "Sheraz & Vania",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fdf0f4",
-  "theme_color": "#a94866",
+  "background_color": "#dcebdf",
+  "theme_color": "#24493a",
   "icons": [
     {
       "src": "/assets/favicon.svg",

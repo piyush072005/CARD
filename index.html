@@ -1,26 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Mohd. Sheraz &amp; Vania Aijaz – Wedding Invitation</title>
-  <meta name="description"
-    content="With the blessings of Allah, Mrs. &amp; Mr. Mohd. Azhar invite you to celebrate the Nikah (26 December 2026) and Walima (28 December 2026) of Mohd. Sheraz &amp; Vania Aijaz.">
-  <meta name="theme-color" content="#fdf0f4">
+  <meta name="description" content="With the blessings of Allah, Mrs. &amp; Mr. Mohd. Azhar invite you to celebrate the Nikah (26 December 2026) and Walima (28 December 2026) of Mohd. Sheraz &amp; Vania Aijaz.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#dcebdf">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f201a">
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Mohd. Sheraz &amp; Vania Aijaz – Wedding Invitation">
-  <meta property="og:description"
-    content="Nikah on 26 December 2026 and Walima on 28 December 2026. Tap to open your invitation.">
+  <meta property="og:description" content="Nikah on 26 December 2026 and Walima on 28 December 2026. Tap to open your invitation.">
   <meta property="og:image" content="/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mohd. Sheraz &amp; Vania Aijaz – Wedding Invitation">
-  <meta name="twitter:description"
-    content="Nikah on 26 December 2026 and Walima on 28 December 2026. Tap to open your invitation.">
+  <meta name="twitter:description" content="Nikah on 26 December 2026 and Walima on 28 December 2026. Tap to open your invitation.">
   <meta name="twitter:image" content="/assets/og-image.png">
 
   <!-- Icons & Manifest -->
@@ -30,52 +27,49 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
 
   <!-- Styles -->
   <link rel="stylesheet" href="/css/style.css">
   <noscript>
     <style>
-      #gate {
-        display: none !important;
-      }
-
-      body.locked {
-        overflow: auto !important;
-        height: auto !important;
-      }
-
-      .rv {
-        opacity: 1 !important;
-        transform: none !important;
-      }
+      #gate { display: none !important; }
+      body.locked { overflow: auto !important; height: auto !important; }
+      .rv { opacity: 1 !important; transform: none !important; }
     </style>
   </noscript>
 </head>
-
 <body class="locked">
 
   <button id="gate" type="button" aria-label="Open the wedding invitation">
     <div class="ar gate-ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
     <div class="small gate-sub">With the blessings of Allah</div>
-    <div class="script gate-names">Sheraz &amp; Vania</div>
-    <div class="door" id="door" aria-hidden="true">
-      <div class="glow"></div>
-      <div class="leaf l1"></div>
-      <div class="leaf l2"></div>
+    <div class="env" id="env" aria-hidden="true">
+      <div class="back"></div>
+      <div class="card">
+        <div class="ar env-card-ar">بِسْمِ ٱللَّهِ</div>
+        <span class="small env-card-sub">You are invited</span>
+        <div class="script env-card-names">Sheraz &amp; Vania</div>
+        <span class="small env-card-sub">Nikah · 26 Dec 2026</span>
+      </div>
+      <div class="front"></div>
+      <div class="flap"></div>
+      <div class="seal" id="seal">S&amp;V</div>
     </div>
-    <div class="small hint">Tap to open the invitation</div>
+    <div class="small hint">Tap the seal to open</div>
   </button>
 
-  <div class="sparkles" aria-hidden="true"></div>
   <button id="mus" class="off" type="button" aria-label="Play background music" aria-pressed="false">🔇</button>
 
   <main id="invitation" tabindex="-1">
-    <section>
+    <section class="hero">
+      <div class="lights" aria-hidden="true"></div>
+      <i class="lan lan-1" aria-hidden="true"></i>
+      <i class="lan lan-2" aria-hidden="true"></i>
+      <i class="lan lan-3" aria-hidden="true"></i>
+      <div class="star" aria-hidden="true"></div>
       <div class="ar rv hero-ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
-      <p class="small rv"><b>A Nikah celebration</b></p>
+      <p class="small rv">A Nikah celebration</p>
       <h1 class="script names rv">Mohd. Sheraz</h1>
       <div class="div rv" aria-hidden="true">✦ <span class="small">with</span> ✦</div>
       <div class="script names rv">Vania Aijaz</div>
@@ -97,10 +91,8 @@
     </section>
 
     <section class="rv">
-      <div class="ar ayah-ar">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا
-        وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</div>
-      <p class="ayah-tr">“And among His signs is that He created for you spouses from among yourselves so that you may
-        find tranquility in them, and He placed between you affection and mercy.”</p>
+      <div class="ar ayah-ar">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</div>
+      <p class="ayah-tr">“And among His signs is that He created for you spouses from among yourselves so that you may find tranquility in them, and He placed between you affection and mercy.”</p>
       <p class="small">Surah Ar-Rum 30:21</p>
     </section>
 
@@ -114,8 +106,7 @@
           <span>Arrival of Baraat · 7:00 PM</span>
           <b class="rev-venue">Nikunj by Lagaan</b>
         </div>
-        <canvas class="hc" id="sc" width="280" height="250" tabindex="0" role="button"
-          aria-label="Scratch card to reveal the Nikah date. Press Enter or Space to reveal."></canvas>
+        <canvas class="hc" id="sc" width="280" height="250" tabindex="0" role="button" aria-label="Scratch card to reveal the Nikah date. Press Enter or Space to reveal."></canvas>
       </div>
       <button class="sr-reveal-btn" id="reveal-btn" type="button">Tap to reveal date</button>
       <div>
@@ -140,27 +131,22 @@
       <h2 class="script">Nikah Venue</h2>
       <p class="big venue-title">Nikunj by Lagaan</p>
       <p>Wave City Gate Number 1,<br>Ghaziabad, U.P. – 201015</p>
-      <a class="btn" target="_blank" rel="noopener noreferrer"
-        href="https://www.google.com/maps/search/?api=1&amp;query=Nikunj+by+Lagaan+Wave+City+Gate+1+Ghaziabad">Get
-        Directions</a>
+      <a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Nikunj+by+Lagaan+Wave+City+Gate+1+Ghaziabad">Get Directions</a>
     </section>
 
-    <div class="div" aria-hidden="true">✦</div>
+    <div class="div" aria-hidden="true">❖</div>
 
     <section>
       <div class="glass w rv">
         <p class="small">And then</p>
         <h2 class="script">Walima Ceremony</h2>
-        <p>Mrs. &amp; Mr. Mohd. Azhar request the pleasure of your company to celebrate the Walima of their son <b
-            class="accent-name">Mohd. Sheraz</b> with <b class="accent-name">Vania Aijaz</b></p>
+        <p>Mrs. &amp; Mr. Mohd. Azhar request the pleasure of your company to celebrate the Walima of their son <b class="accent-name">Mohd. Sheraz</b> with <b class="accent-name">Vania Aijaz</b></p>
         <p class="big walima-date">Monday, 28th December 2026</p>
         <p>Dinner at 8:00 PM</p>
         <p class="big walima-venue">Vasundhra Farm – The Party Lawn</p>
         <p class="walima-addr">Plot No. 8, Sector-8, Vasundhara,<br>Ghaziabad, Uttar Pradesh – 201012</p>
         <a class="btn" id="cal2" target="_blank" rel="noopener noreferrer">Add to Calendar</a>
-        <a class="btn" target="_blank" rel="noopener noreferrer"
-          href="https://www.google.com/maps/search/?api=1&amp;query=Vasundhra+Farm+The+Party+Lawn+Sector+8+Vasundhara+Ghaziabad">Get
-          Directions</a>
+        <a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Vasundhra+Farm+The+Party+Lawn+Sector+8+Vasundhara+Ghaziabad">Get Directions</a>
       </div>
     </section>
 
@@ -182,9 +168,7 @@
       <p class="rsvp-phone">75039 74044</p>
       <div class="rsvp-actions">
         <a class="btn" href="tel:+917503974044">Call</a>
-        <a class="btn" target="_blank" rel="noopener noreferrer"
-          href="https://wa.me/917503974044?text=Assalamualaikum%2C%20I%20would%20like%20to%20confirm%20my%20presence%20for%20the%20ceremony.">RSVP
-          on WhatsApp</a>
+        <a class="btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/917503974044?text=Assalamualaikum%2C%20I%20would%20like%20to%20confirm%20my%20presence%20for%20the%20ceremony.">RSVP on WhatsApp</a>
       </div>
     </section>
 
@@ -194,14 +178,12 @@
       <p class="small">With love, prayers &amp; blessings</p>
       <div class="script closing-names">Sheraz &amp; Vania</div>
       <p>Please remember us in your duas.</p>
-      <div class="div" aria-hidden="true">✦</div>
+      <div class="div" aria-hidden="true">❖</div>
       <p class="small awaited-label">Awaited eyes</p>
-      <p class="awaited-list"><b>Nikah:</b> Mohd Aijaz Abd Family<br><b>Walima:</b> Mohd Meeraj, Mohd Sarfraz, Mohd
-        Azhan &amp; Aliya Parveen</p>
+      <p class="awaited-list"><b>Nikah:</b> Mohd Aijaz Abd Family<br><b>Walima:</b> Mohd Meeraj, Mohd Sarfraz, Mohd Azhan &amp; Aliya Parveen</p>
     </section>
   </main>
 
   <script src="/js/main.js" defer></script>
 </body>
-
 </html>
