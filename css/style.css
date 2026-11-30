@@ -96,9 +96,17 @@ main:focus {
   line-height: 1.9;
 }
 
-.gate-ar { font-size: 32px; }
-.hero-ar { font-size: 30px; }
-.ayah-ar { font-size: 24px; }
+.gate-ar {
+  font-size: 32px;
+}
+
+.hero-ar {
+  font-size: 30px;
+}
+
+.ayah-ar {
+  font-size: 24px;
+}
 
 .script,
 .g {
@@ -284,7 +292,8 @@ section {
 #gate:focus-visible,
 #mus:focus-visible,
 #sc:focus-visible,
-.sr-reveal-btn:focus-visible {
+.sr-reveal-btn:focus-visible,
+.scroll-hint:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
@@ -294,7 +303,7 @@ section {
   padding-top: 100px;
 }
 
-.hero > * {
+.hero>* {
   position: relative;
   z-index: 1;
 }
@@ -359,9 +368,20 @@ section {
   z-index: 2;
 }
 
-.lan-1 { left: 12%; height: 50px; }
-.lan-2 { left: 50%; height: 86px; }
-.lan-3 { left: 88%; height: 58px; }
+.lan-1 {
+  left: 12%;
+  height: 50px;
+}
+
+.lan-2 {
+  left: 50%;
+  height: 86px;
+}
+
+.lan-3 {
+  left: 88%;
+  height: 58px;
+}
 
 .lan::after {
   content: "";
@@ -379,6 +399,7 @@ section {
   from {
     transform: rotate(-5deg);
   }
+
   to {
     transform: rotate(5deg);
   }
@@ -599,7 +620,7 @@ section {
   opacity: 0;
 }
 
-#gate.zoom > :not(.env) {
+#gate.zoom> :not(.env) {
   opacity: 0;
   transition: opacity 0.5s;
 }
@@ -788,6 +809,69 @@ canvas#sc:active {
   opacity: 0.6;
 }
 
+/* Fixed translucent bottom-left scroll indicator */
+.scroll-hint {
+  position: fixed;
+  z-index: 90;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(244, 250, 242, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px #0000001c;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: opacity 0.4s ease, transform 0.2s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .scroll-hint {
+    background: rgba(15, 32, 26, 0.56);
+  }
+}
+
+:root[data-theme="dark"] .scroll-hint {
+  background: rgba(15, 32, 26, 0.56);
+}
+
+.scroll-hint:hover {
+  transform: translateY(2px);
+}
+
+.scroll-chev {
+  color: var(--gold);
+  flex-shrink: 0;
+  animation: bob 1.8s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(-1px);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(2px);
+    opacity: 1;
+  }
+}
+
+body.locked .scroll-hint,
+.scroll-hint.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Scroll reveal */
 .rv {
   opacity: 0;
@@ -816,6 +900,7 @@ canvas#sc:active {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .fl,
   .dust,
   .hint,
@@ -823,14 +908,17 @@ canvas#sc:active {
   .star,
   .lights,
   .script,
-  .g {
+  .g,
+  .scroll-chev {
     animation: none;
   }
+
   .rv {
     opacity: 1;
     transform: none;
     transition: none;
   }
+
   .env,
   .env * {
     transition: none !important;

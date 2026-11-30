@@ -331,4 +331,14 @@
       revealBtn.addEventListener("click", revealCard);
     }
   }
+
+  // ---- Bottom-left scroll-down indicator ----
+  const scrollHint = document.getElementById("scroll-hint");
+  if (scrollHint) {
+    const syncScrollHint = () => {
+      scrollHint.classList.toggle("hide", window.scrollY > 50);
+    };
+    window.addEventListener("scroll", syncScrollHint, { passive: true });
+    syncScrollHint();
+  }
 })();
