@@ -68,12 +68,11 @@
     }
   }
 
-  // ---- Background song (<audio> playback with smooth fade) ----
+  // ---- Background song (<audio> playback) ----
   const bgm = document.getElementById("bgm");
   const mus = document.getElementById("mus");
   let playing = false;
   let pausedByVisibility = false;
-  let fadeTimer = null;
 
   function setMusUI(active) {
     if (!mus) return;
@@ -83,35 +82,17 @@
     mus.setAttribute("aria-label", active ? "Mute background music" : "Play background music");
   }
 
-  function fadeVolume(target, durationMs, onDone) {
-    if (!bgm) return;
-    clearInterval(fadeTimer);
-    const start = bgm.volume;
-    const steps = Math.max(1, Math.round(durationMs / 40));
-    let current = 0;
-    fadeTimer = setInterval(() => {
-      current++;
-      const progress = Math.min(1, current / steps);
-      bgm.volume = Math.max(0, Math.min(1, start + (target - start) * progress));
-      if (progress >= 1) {
-        clearInterval(fadeTimer);
-        fadeTimer = null;
-        if (onDone) onDone();
-      }
-    }, 40);
-  }
-
   function startMusic() {
     if (!bgm) return;
     pausedByVisibility = false;
-    clearInterval(fadeTimer);
-    if (bgm.paused) {
-      bgm.volume = 0;
+    bgm.muted = false;
+    bgm.volume = 0.85;
+    if (bgm.networkState === HTMLMediaElement.NETWORK_NO_SOURCE || bgm.error) {
+      bgm.load();
     }
     const playPromise = bgm.play();
     playing = true;
     setMusUI(true);
-    fadeVolume(0.75, 1200);
     if (playPromise && typeof playPromise.catch === "function") {
       playPromise.catch(() => {
         playing = false;
@@ -124,9 +105,14 @@
     if (!bgm) return;
     playing = false;
     pausedByVisibility = false;
+    bgm.pause();
     setMusUI(false);
-    fadeVolume(0, 500, () => {
-      if (!playing) bgm.pause();
+  }
+
+  if (bgm) {
+    bgm.addEventListener("error", () => {
+      playing = false;
+      setMusUI(false);
     });
   }
 
@@ -138,12 +124,16 @@
     if (!bgm) return;
     if (document.hidden && playing) {
       pausedByVisibility = true;
-      clearInterval(fadeTimer);
       bgm.pause();
     } else if (!document.hidden && pausedByVisibility && playing) {
       pausedByVisibility = false;
       const p = bgm.play();
-      if (p && typeof p.catch === "function") p.catch(() => {});
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {
+          playing = false;
+          setMusUI(false);
+        });
+      }
     }
   });
 
