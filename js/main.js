@@ -68,103 +68,66 @@
     }
   }
 
-  // ---- Soft background music (Web Audio API) ----
-  let ac;
-  let master;
-  let playing = false;
-  let timer;
-  let step = 0;
-
-  const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
-  const CH = [
-    [50, 57, 62, 65, 69],
-    [46, 58, 62, 65, 70],
-    [43, 58, 62, 67, 70],
-    [45, 57, 61, 64, 69]
-  ];
+  // ---- Background song (<audio> playback with smooth fade) ----
+  const bgm = document.getElementById("bgm");
   const mus = document.getElementById("mus");
+  let playing = false;
+  let pausedByVisibility = false;
+  let fadeTimer = null;
 
-  function tone(m, t, dur, peak, type, att) {
-    const o = ac.createOscillator();
-    const g = ac.createGain();
-    o.type = type;
-    o.frequency.value = hz(m);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(peak, t + att);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g);
-    g.connect(master);
-    o.start(t);
-    o.stop(t + dur + 0.1);
+  function setMusUI(active) {
+    if (!mus) return;
+    mus.classList.toggle("off", !active);
+    mus.textContent = active ? "♪" : "🔇";
+    mus.setAttribute("aria-pressed", active ? "true" : "false");
+    mus.setAttribute("aria-label", active ? "Mute background music" : "Play background music");
   }
 
-  function beat() {
-    const t = ac.currentTime + 0.05;
-    const c = CH[Math.floor(step / 8) % 4];
-    if (step % 8 === 0) {
-      c.forEach((m) => tone(m, t, 7.5, 0.05, "sine", 2));
-    }
-    if (step % 2 === 0 || Math.random() < 0.4) {
-      tone(c[1 + Math.floor(Math.random() * 4)] + 12, t, 2.6, 0.07, "triangle", 0.02);
-    }
-    step++;
+  function fadeVolume(target, durationMs, onDone) {
+    if (!bgm) return;
+    clearInterval(fadeTimer);
+    const start = bgm.volume;
+    const steps = Math.max(1, Math.round(durationMs / 40));
+    let current = 0;
+    fadeTimer = setInterval(() => {
+      current++;
+      const progress = Math.min(1, current / steps);
+      bgm.volume = Math.max(0, Math.min(1, start + (target - start) * progress));
+      if (progress >= 1) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+        if (onDone) onDone();
+      }
+    }, 40);
   }
 
   function startMusic() {
-    try {
-      if (!ac) {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        ac = new AudioCtx();
-        master = ac.createGain();
-        master.gain.value = 0;
-        const f = ac.createBiquadFilter();
-        f.type = "lowpass";
-        f.frequency.value = 1800;
-        const d = ac.createDelay(1);
-        const fb = ac.createGain();
-        d.delayTime.value = 0.42;
-        fb.gain.value = 0.45;
-        d.connect(fb);
-        fb.connect(d);
-        master.connect(f);
-        f.connect(ac.destination);
-        f.connect(d);
-        d.connect(ac.destination);
-      }
-      ac.resume();
-      master.gain.cancelScheduledValues(ac.currentTime);
-      master.gain.setValueAtTime(master.gain.value, ac.currentTime);
-      master.gain.linearRampToValueAtTime(0.55, ac.currentTime + 3);
-      if (!playing) {
-        playing = true;
-        beat();
-        timer = setInterval(beat, 900);
-      }
-      if (mus) {
-        mus.classList.remove("off");
-        mus.textContent = "♪";
-        mus.setAttribute("aria-pressed", "true");
-        mus.setAttribute("aria-label", "Mute background music");
-      }
-    } catch (_) {
-      // Ignore Web Audio restrictions
+    if (!bgm) return;
+    pausedByVisibility = false;
+    clearInterval(fadeTimer);
+    if (bgm.paused) {
+      bgm.volume = 0;
+    }
+    const playPromise = bgm.play();
+    playing = true;
+    setMusUI(true);
+    fadeVolume(0.75, 1200);
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {
+        playing = false;
+        setMusUI(false);
+      });
     }
   }
 
   function stopMusic() {
+    if (!bgm) return;
     playing = false;
-    clearInterval(timer);
-    if (master && ac) {
-      master.gain.cancelScheduledValues(ac.currentTime);
-      master.gain.setValueAtTime(master.gain.value, ac.currentTime);
-      master.gain.linearRampToValueAtTime(0, ac.currentTime + 1.2);
-    }
-    if (mus) {
-      mus.classList.add("off");
-      mus.textContent = "🔇";
-      mus.setAttribute("aria-pressed", "false");
-      mus.setAttribute("aria-label", "Play background music");
-    }
+    pausedByVisibility = false;
+    setMusUI(false);
+    fadeVolume(0, 500, () => {
+      if (!playing) bgm.pause();
+    });
   }
 
   if (mus) {
@@ -172,8 +135,16 @@
   }
 
   document.addEventListener("visibilitychange", () => {
-    if (!ac || !playing) return;
-    document.hidden ? ac.suspend() : ac.resume();
+    if (!bgm) return;
+    if (document.hidden && playing) {
+      pausedByVisibility = true;
+      clearInterval(fadeTimer);
+      bgm.pause();
+    } else if (!document.hidden && pausedByVisibility && playing) {
+      pausedByVisibility = false;
+      const p = bgm.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    }
   });
 
   // ---- Sparkle bursts & wax-seal envelope gate ----
